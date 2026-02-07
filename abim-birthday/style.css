@@ -1,0 +1,523 @@
+/* style.css - File styling utama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7 0%, #ffb3c6 100%);
+    color: #7c3e5c;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ===== HEARTS ANIMATION ===== */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 105, 180, 0.7);
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== CONTENT STYLING ===== */
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    color: #d63384;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #9d4b6d;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.heart-icon {
+    color: #ff4d8d;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== BUTTONS ===== */
+.cta {
+    margin-top: 40px;
+}
+
+.btn-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ff4d8d 0%, #d63384 100%);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-next:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(214, 51, 132, 0.4);
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #d63384;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.page-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #d63384;
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #9d4b6d;
+    font-weight: 300;
+}
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ===== POLAROIDS ===== */
+.polaroids-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.polaroid-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 60px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: rotate(var(--rotation, 0deg));
+    transition: transform 0.5s ease;
+    width: 280px;
+    position: relative;
+}
+
+.polaroid:hover {
+    transform: rotate(var(--rotation, 0deg)) translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid:nth-child(odd) { --rotation: -2deg; }
+.polaroid:nth-child(even) { --rotation: 2deg; }
+
+.polaroid-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.polaroid-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.polaroid:hover .polaroid-image img {
+    transform: scale(1.05);
+}
+
+.polaroid-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #7c3e5c;
+    padding: 0 15px;
+}
+
+/* ===== ENVELOPE & LETTER ===== */
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.envelope-front, .envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff9eb5;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.envelope-front {
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s ease;
+}
+
+.envelope.open .envelope-front {
+    transform: translateY(-100px) rotateX(180deg);
+    z-index: 1;
+}
+
+.heart-seal {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff4d8d 0%, #d63384 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-seal i {
+    font-size: 28px;
+    color: white;
+}
+
+.envelope-back {
+    z-index: 2;
+}
+
+.letter {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 380px;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    transition: transform 0.8s ease 0.3s;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.envelope.open .letter {
+    transform: translateX(-50%) translateY(-140px);
+    z-index: 4;
+}
+
+.letter-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.letter-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #5a2c40;
+    white-space: pre-line;
+    opacity: 0;
+    transition: opacity 1s ease 1s;
+}
+
+.envelope.open .letter-text {
+    opacity: 1;
+}
+
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid #ff4d8d;
+    white-space: pre-line;
+    animation: typing 4s steps(100, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #ff4d8d }
+}
+
+/* ===== THANK YOU PAGE ===== */
+.message {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px 0;
+    max-width: 600px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.message p {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.message p:last-child {
+    margin-bottom: 0;
+}
+
+.signature {
+    margin: 30px 0;
+    text-align: right;
+    max-width: 600px;
+    width: 100%;
+}
+
+.signature-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #d63384;
+    margin-top: 10px;
+}
+
+/* ===== ANIMATIONS ===== */
+.animate-fade-in {
+    animation: fadeIn 1.5s ease;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 1.5s ease 0.5s both;
+}
+
+.animate-fade-in-delay-2 {
+    animation: fadeIn 1.5s ease 1s both;
+}
+
+.animate-fade-in-delay-3 {
+    animation: fadeIn 1.5s ease 1.5s both;
+}
+
+.animate-fade-in-delay-4 {
+    animation: fadeIn 1.5s ease 2s both;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .title { font-size: 3rem; }
+    .subtitle { font-size: 1.2rem; }
+    .page-title { font-size: 2.5rem; }
+    
+    .polaroids-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .envelope {
+        width: 250px;
+        height: 170px;
+    }
+    
+    .letter {
+        width: 240px;
+        height: 340px;
+        padding: 20px;
+    }
+    
+    .letter-text { font-size: 1.2rem; }
+    
+    .page-nav {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .title { font-size: 2.5rem; }
+    .subtitle { font-size: 1rem; }
+    .btn-next { padding: 14px 28px; font-size: 1rem; }
+    .page-title { font-size: 2rem; }
+    .polaroid-caption { font-size: 1.2rem; }
+    .message p { font-size: 1rem; }
+    .signature-name { font-size: 2rem; }
+}
+
+/* ===== POLAROID EFFECTS ===== */
+.polaroid-large {
+    transform: scale(1.1) !important;
+    z-index: 100 !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Loading animation untuk polaroid */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.polaroid-wrapper {
+    animation: fadeInUp 0.6s ease both;
+}
+
+/* Efek untuk gambar yang loading */
+.polaroid-image.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Heart animation khusus untuk thank you page */
+#thankyou-page .heart {
+    animation-duration: 20s;
+}

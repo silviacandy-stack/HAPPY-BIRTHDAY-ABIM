@@ -1,0 +1,37 @@
+# Valentine's Day Website - Git Ignore File
+
+# Personal photos (keep your photos private!)
+assets/img/*.jpg
+assets/img/*.jpeg
+assets/img/*.png
+assets/img/*.gif
+assets/img/*.webp
+
+# Personal audio files
+assets/audio/*.mp3
+assets/audio/*.wav
+assets/audio/*.ogg
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Backup files
+*.bak
+*~
+
+# Keep placeholder file structure
+!assets/img/.gitkeep
+!assets/audio/.gitkeep
